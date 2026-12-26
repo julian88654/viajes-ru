@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RutaCar | Viajes compartidos</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="brand-mark">R</div>
+    <p class="eyebrow">TU CAMINO, MÁS CERCA</p>
+    <h1>Bienvenido a <span>RutaCar</span></h1>
+    <p class="muted">Conecta destinos. Comparte el camino.</p>
+    <div class="auth-tabs">
+      <button class="active" data-auth-tab="login">Iniciar sesión</button>
+      <button data-auth-tab="register">Crear cuenta</button>
+    </div>
+    <form id="loginForm" class="auth-form">
+      <label>Correo electrónico<input id="loginEmail" type="email" placeholder="tucorreo@ejemplo.com" required></label>
+      <label>Contraseña<input id="loginPassword" type="password" placeholder="Tu contraseña" required></label>
+      <button class="btn btn-primary full" type="submit">Ingresar <span>→</span></button>
+    </form>
+    <form id="registerForm" class="auth-form hidden">
+      <label>Nombre completo<input id="regName" placeholder="Tu nombre" required></label>
+      <label>Correo electrónico<input id="regEmail" type="email" placeholder="tucorreo@ejemplo.com" required></label>
+      <label>Teléfono<input id="regPhone" placeholder="Tu número de teléfono" required></label>
+      <label>Contraseña<input id="regPassword" type="password" minlength="6" placeholder="Mínimo 6 caracteres" required></label>
+      <label>Tipo de cuenta<select id="regRole"><option value="user">Usuario / pasajero</option><option value="driver">Conductor</option></select></label>
+      <button class="btn btn-primary full" type="submit">Crear mi cuenta <span>→</span></button>
+    </form>
+    <p class="auth-foot">Al continuar aceptas las condiciones de uso de RutaCar.</p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark small">R</div><div><b>RutaCar</b><small>MOVE TOGETHER</small></div></div>
+    <div class="side-label">MENÚ PRINCIPAL</div>
+    <nav id="mainNav">
+      <button class="nav-item active" data-page="dashboard"><span>⌂</span> Inicio</button>
+      <button class="nav-item" data-page="search"><span>⌕</span> Buscar viajes</button>
+      <button class="nav-item driver-only hidden" data-page="publish"><span>＋</span> Publicar viaje</button>
+      <button class="nav-item" data-page="mytrips"><span>▤</span> Mis viajes</button>
+      <button class="nav-item driver-only hidden" data-page="wallet"><span>◈</span> Mi billetera</button>
+      <button class="nav-item" data-page="messages"><span>✉</span> Mensajes</button>
+      <button class="nav-item" data-page="ratings"><span>☆</span> Calificaciones</button>
+    </nav>
+    <div class="side-label second">CUENTA</div>
+    <nav>
+      <button class="nav-item" data-page="profile"><span>◉</span> Mi perfil</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span> Configuración</button>
+      <button class="nav-item admin-only hidden" data-page="admin"><span>▦</span> Administración</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-box"><div class="help-icon">?</div><b>¿Necesitas ayuda?</b><small>Estamos aquí para ayudarte.</small><button data-page="help">Ir a soporte →</button></div>
+      <button id="logoutBtn" class="logout"><span>↪</span> Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="mobileMenu" class="mobile-menu">☰</button>
+      <div><p class="eyebrow" id="dateLabel">TU ESPACIO EN RUTACAR</p><h2 id="pageTitle">Resumen general</h2></div>
+      <div class="top-actions"><button class="icon-btn" data-page="notifications" aria-label="Notificaciones">♧<i id="notificationDot"></i></button><button class="user-chip" data-page="profile"><span class="avatar" id="topAvatar">U</span><span><b id="topName">Usuario</b><small id="topRole">Pasajero</small></span><span>⌄</span></button></div>
+    </header>
+
+    <section id="dashboard" class="page">
+      <div class="welcome-banner">
+        <div><p class="eyebrow light">TU PRÓXIMO DESTINO TE ESPERA</p><h1>Hola, <span id="welcomeName">viajero</span> 👋</h1><p>Organiza tus recorridos y descubre nuevas rutas.</p><button class="btn btn-white" data-page="search">Explorar viajes <span>→</span></button></div>
+        <div class="banner-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="car-emoji">🚘</div><div class="floating-tag">✦ Viaja a tu manera</div></div>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">TU ACTIVIDAD</p><h3>Resumen de tu cuenta</h3></div><button class="text-btn" data-page="mytrips">Ver actividad →</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon blue">↗</div><small>Viajes solicitados</small><strong id="statRequests">0</strong><span class="stat-note">Tus solicitudes</span></article>
+        <article class="stat-card"><div class="stat-icon purple">⌖</div><small>Viajes publicados</small><strong id="statPublished">0</strong><span class="stat-note">Tus recorridos</span></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><small>Viajes completados</small><strong id="statCompleted">0</strong><span class="stat-note">Historial de viajes</span></article>
+        <article class="stat-card"><div class="stat-icon amber">◈</div><small>Saldo disponible</small><strong id="statWallet">$0</strong><span class="stat-note">Billetera RutaCar</span></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">MOVIMIENTO RECIENTE</p><h3>Actividad reciente</h3></div><button class="text-btn" data-page="mytrips">Ver todo</button></div><div id="recentActivity" class="empty-state">Todavía no tienes actividad. ¡Tu próximo viaje comienza aquí!</div></article>
+        <article class="panel quick-panel"><p class="eyebrow">ACCESOS RÁPIDOS</p><h3>¿Qué deseas hacer?</h3><button class="quick-action" data-page="search"><span class="quick-icon">⌕</span><span><b>Buscar un viaje</b><small>Encuentra tu próximo destino</small></span><em>→</em></button><button class="quick-action driver-only hidden" data-page="publish"><span class="quick-icon">＋</span><span><b>Publicar un viaje</b><small>Comparte puestos disponibles</small></span><em>→</em></button><button class="quick-action" data-page="profile"><span class="quick-icon">◉</span><span><b>Completar mi perfil</b><small>Actualiza tu información</small></span><em>→</em></button></article>
+      </div>
+      <div id="becomeDriverBanner" class="driver-banner"><div><p class="eyebrow light">AMPLÍA TUS POSIBILIDADES</p><h3>¿Quieres convertirte en conductor?</h3><p>Registra tu vehículo y solicita la verificación para comenzar a publicar viajes.</p></div><button class="btn btn-white" data-page="driver-application">Solicitar ahora →</button></div>
+    </section>
+
+    <section id="search" class="page hidden">
+      <div class="page-intro"><p class="eyebrow">ENCUENTRA TU RUTA</p><h1>Buscar viajes</h1><p>Encuentra un recorrido que se ajuste a tus planes.</p></div>
+      <div class="panel search-panel"><div class="form-grid"><label>Origen<input id="searchOrigin" placeholder="¿Desde dónde sales?"></label><label>Destino<input id="searchDestination" placeholder="¿A dónde vas?"></label><label>Fecha<input id="searchDate" type="date"></label><label>Conductores<select id="searchVerified"><option value="all">Todos los aprobados</option><option value="verified">Solo verificados</option></select></label></div><button id="searchBtn" class="btn btn-primary">Buscar viajes <span>⌕</span></button></div>
+      <div class="section-heading"><div><p class="eyebrow">OPCIONES DISPONIBLES</p><h3>Viajes encontrados</h3></div></div><div id="searchResults" class="cards-list empty-state">Completa los datos y pulsa Buscar viajes.</div>
+    </section>
+
+    <section id="publish" class="page hidden">
+      <div class="page-intro"><p class="eyebrow">COMPARTE EL CAMINO</p><h1>Publicar un viaje</h1><p>Ofrece los puestos disponibles en tu vehículo.</p></div>
+      <div class="panel"><form id="publishForm"><div class="form-grid"><label>Ciudad de origen<input id="tripOrigin" required></label><label>Destino<input id="tripDestination" required></label><label>Fecha<input id="tripDate" type="date" required></label><label>Hora<input id="tripTime" type="time" required></label><label>Precio por persona (COP)<input id="tripPrice" type="number" min="1" required></label><label>Puestos disponibles<input id="tripSeats" type="number" min="1" max="8" required></label></div><label>Detalles del recorrido<textarea id="tripDetails" placeholder="Punto de encuentro, paradas o información adicional"></textarea></label><button class="btn btn-primary">Publicar recorrido →</button></form></div>
+    </section>
+
+    <section id="mytrips" class="page hidden"><div class="page-intro"><p class="eyebrow">TUS RECORRIDOS</p><h1>Mis viajes</h1><p>Consulta tus solicitudes y viajes publicados.</p></div><div class="tabs-line"><button class="active" data-trip-tab="all">Todos</button><button data-trip-tab="requests">Solicitados</button><button data-trip-tab="published">Publicados</button></div><div id="myTripsList" class="cards-list"></div></section>
+
+    <section id="wallet" class="page hidden"><div class="page-intro"><p class="eyebrow">TU SALDO</p><h1>Mi billetera</h1><p>Administra el saldo destinado a las comisiones de RutaCar.</p></div><div class="wallet-hero"><small>SALDO DISPONIBLE</small><h1 id="walletBalance">$0</h1><p>Comisión fija: $30.000 COP por viaje completado.</p></div><div class="panel"><h3>Solicitar recarga de prueba</h3><p class="muted">La recarga mínima es de $30.000 COP.</p><label>Valor a recargar<input id="rechargeAmount" type="number" min="30000" placeholder="Ej. 60000"></label><button id="rechargeBtn" class="btn btn-primary">Agregar saldo de demostración</button><p class="warning-text">Esta demostración no procesa pagos reales.</p></div><div class="panel"><h3>Movimientos</h3><div id="walletHistory" class="empty-state">No hay movimientos todavía.</div></div></section>
+
+    <section id="profile" class="page hidden"><div class="page-intro"><p class="eyebrow">TU IDENTIDAD</p><h1>Mi perfil</h1><p>Administra tu información personal.</p></div><div class="profile-layout"><div class="panel profile-card"><div class="profile-cover"></div><div class="profile-avatar" id="profileAvatar">U</div><h2 id="profileName">Usuario</h2><p id="profileEmail" class="muted"></p><span class="pill" id="profileRole">Pasajero</span><div class="profile-details" id="profileDetails"></div><button class="btn btn-secondary full" data-page="settings">Editar información →</button></div><div class="panel"><p class="eyebrow">TU CUENTA</p><h3>Opciones de perfil</h3><button class="settings-row" data-page="settings"><span>⚙</span><div><b>Editar mis datos</b><small>Nombre y teléfono</small></div><em>→</em></button><button class="settings-row" data-page="security"><span>◇</span><div><b>Seguridad</b><small>Opciones de acceso</small></div><em>→</em></button><button class="settings-row" data-page="driver-application" id="convertDriverRow"><span>🚘</span><div><b>Convertirme en conductor</b><small>Registra tu vehículo y documentos</small></div><em>→</em></button><button class="settings-row driver-only hidden" data-page="vehicle"><span>▣</span><div><b>Mi vehículo y documentos</b><small>Consulta tu registro de conductor</small></div><em>→</em></button></div></div></section>
+
+    <section id="settings" class="page hidden"><div class="page-intro"><p class="eyebrow">PERSONALIZA TU EXPERIENCIA</p><h1>Configuración</h1><p>Modifica tus datos y preferencias.</p></div><div class="panel"><h3>Información personal</h3><form id="settingsForm"><div class="form-grid"><label>Nombre completo<input id="editName" required></label><label>Teléfono<input id="editPhone" required></label></div><button class="btn btn-primary">Guardar cambios</button></form></div><div class="panel"><h3>Preferencias de la aplicación</h3><div class="setting-toggle"><div><b>Notificaciones</b><small>Recibir avisos dentro de RutaCar</small></div><input id="notificationsToggle" type="checkbox" checked></div><div class="setting-toggle"><div><b>Modo oscuro</b><small>Usar apariencia oscura</small></div><input id="darkToggle" type="checkbox" checked></div><div class="setting-toggle"><div><b>Mostrar solo conductores aprobados</b><small>Priorizar perfiles revisados</small></div><input id="verifiedToggle" type="checkbox"></div></div></section>
+
+    <section id="security" class="page hidden"><div class="page-intro"><p class="eyebrow">PROTEGE TU CUENTA</p><h1>Seguridad</h1><p>Revisa las recomendaciones para mantener tu cuenta protegida.</p></div><div class="panel"><h3>Protección de cuenta</h3><div class="security-item"><span class="stat-icon green">✓</span><div><b>Correo registrado</b><small id="securityEmail"></small></div><span class="pill">Registrado</span></div><div class="security-item"><span class="stat-icon blue">◇</span><div><b>Contraseña</b><small>Usa una contraseña única y difícil de adivinar.</small></div><span class="pill">Consejo</span></div><p class="warning-text">Esta versión es una demostración local. No almacenes documentos reales ni uses contraseñas importantes hasta conectar autenticación segura.</p></div></section>
+
+    <section id="driver-application" class="page hidden"><div class="page-intro"><p class="eyebrow">CONVIÉRTETE EN CONDUCTOR</p><h1>Registro de conductor</h1><p>Completa los datos para que el administrador pueda revisar tu solicitud.</p></div><div class="panel"><form id="driverForm"><div class="form-grid"><label>Número de documento<input id="docNumber" required></label><label>Número de licencia<input id="licenseNumber" required></label><label>Marca del vehículo<input id="vehicleBrand" required></label><label>Modelo<input id="vehicleModel" required></label><label>Año<input id="vehicleYear" type="number" required></label><label>Color<input id="vehicleColor" required></label><label>Placa<input id="vehiclePlate" required></label><label>Puestos disponibles<input id="vehicleSeats" type="number" min="1" max="8" required></label></div><div class="upload-grid"><label>Foto del vehículo<input id="vehiclePhoto" type="file" accept="image/*" required></label><label>Licencia de conducción<input id="licenseFile" type="file" accept="image/*,.pdf" required></label><label>SOAT<input id="soatFile" type="file" accept="image/*,.pdf" required></label><label>Revisión técnico-mecánica (si aplica)<input id="techFile" type="file" accept="image/*,.pdf"></label></div><p class="warning-text">En esta demostración los archivos se guardan localmente en tu navegador. Usa documentos ficticios para probar.</p><button class="btn btn-primary">Enviar solicitud de verificación →</button></form><div id="applicationStatus"></div></div></section>
+
+    <section id="vehicle" class="page hidden"><div class="page-intro"><p class="eyebrow">DATOS REGISTRADOS</p><h1>Mi vehículo</h1></div><div class="panel" id="vehicleInfo"></div></section>
+    <section id="messages" class="page hidden"><div class="page-intro"><p class="eyebrow">COMUNICACIÓN</p><h1>Mensajes</h1><p>Las conversaciones aparecerán aquí cuando se conecte el servicio de mensajería.</p></div><div class="panel empty-state">Todavía no tienes conversaciones.</div></section>
+    <section id="ratings" class="page hidden"><div class="page-intro"><p class="eyebrow">CONFIANZA EN LA COMUNIDAD</p><h1>Calificaciones</h1></div><div class="panel empty-state">Las calificaciones estarán disponibles cuando se complete el flujo de viajes.</div></section>
+    <section id="notifications" class="page hidden"><div class="page-intro"><p class="eyebrow">AVISOS</p><h1>Notificaciones</h1></div><div class="panel empty-state">No tienes notificaciones nuevas.</div></section>
+    <section id="help" class="page hidden"><div class="page-intro"><p class="eyebrow">ESTAMOS PARA AYUDARTE</p><h1>Ayuda y soporte</h1></div><div class="panel"><h3>Centro de ayuda</h3><p>Si tienes inconvenientes con una cuenta, un viaje o tu registro de conductor, contacta al equipo de RutaCar.</p><label>Cuéntanos qué necesitas<textarea id="supportMessage" placeholder="Escribe tu consulta"></textarea></label><button id="supportBtn" class="btn btn-primary">Enviar consulta</button></div></section>
+
+    <section id="admin" class="page hidden"><div class="page-intro"><p class="eyebrow">CONTROL DE LA PLATAFORMA</p><h1>Administración</h1><p>Gestiona las solicitudes y consulta la actividad de RutaCar.</p></div><div class="stats-grid"><article class="stat-card"><small>Usuarios registrados</small><strong id="adminUsers">0</strong></article><article class="stat-card"><small>Viajes publicados</small><strong id="adminTrips">0</strong></article><article class="stat-card"><small>Viajes completados</small><strong id="adminCompleted">0</strong></article><article class="stat-card"><small>Comisiones generadas</small><strong id="adminCommission">$0</strong></article></div><div class="panel"><h3>Solicitudes de conductores</h3><div id="adminApplications" class="cards-list"></div></div><div class="panel"><h3>Usuarios registrados</h3><div id="adminUsersList" class="cards-list"></div></div></section>
+    <footer class="footer">© 2026 RutaCar · Comparte el camino con confianza.</footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
